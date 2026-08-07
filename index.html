@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>danprodits | Estrategia y Edición de Video de Alta Retención</title>
+<meta name="description" content="Convertimos tu marca personal en un imán de clientes. Estrategia de contenido, guionización y edición de alta retención para coaches, consultores y dueños de marca personal.">
+<meta name="theme-color" content="#08080A">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="danprodits | Estrategia y Edición de Video de Alta Retención">
+<meta property="og:description" content="Tú grabas, nosotros hacemos la magia. Estrategia, guion y edición de alta retención para que tu marca domine su nicho.">
+<meta property="og:image" content="assets/vsl/portada-vsl.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Derivados de la portada del VSL (negro profundo + rojo puro
+   + tipografía ultra pesada) y del rojo de marca #E11D2E.
+   Contrastes verificados sobre --bg (WCAG AA).
+   ============================================================ */
+:root{
+  /* --- Rojos de marca --- */
+  --red:#E11D2E;         /* acento base — relleno de CTA (blanco encima: 4.76:1) */
+  --red-hi:#F0263A;      /* brillo / degradados */
+  --red-deep:#B4141F;    /* hover y cinta secundaria del marquee */
+  --red-text:#F5384A;    /* SOLO para texto rojo sobre fondo oscuro — 5.29:1 */
+  --red-glow:rgba(225,29,46,.38);
+  --red-faint:rgba(225,29,46,.12);
+
+  /* --- Neutros oscuros (se evita #000 puro: banding y smear en OLED) --- */
+  --bg:#08080A;
+  --bg-2:#0C0C0F;
+  --bg-3:#121216;
+  --panel:rgba(255,255,255,.035);
+  --panel-hi:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.09);
+  --border-hi:rgba(255,255,255,.16);
+
+  /* --- Texto --- */
+  --white:#FFFFFF;
+  --ink-body:#C9C9CF;    /* cuerpo — 12.1:1 */
+  --ink-meta:#8E8E97;    /* secundario — 6.15:1 */
+
+  /* --- Tipografía --- */
+  --font-display:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-ribbon:'Anton','Inter',Impact,sans-serif;
+
+  /* --- Espaciado --- */
+  --sp-1:.25rem; --sp-2:.5rem;  --sp-3:.75rem; --sp-4:1rem;
+  --sp-5:1.5rem; --sp-6:2rem;   --sp-7:2.5rem; --sp-8:3rem;
+  --sp-9:4rem;   --sp-10:5rem;  --sp-11:6rem;  --sp-12:8rem;
+
+  /* --- Layout --- */
+  --maxw:1200px;
+  --maxw-narrow:820px;
+  --pad:1.5rem;
+  --header-h:72px;
+  --section-y:clamp(4.5rem,9vw,8rem);
+
+  /* --- Radios (una sola escala, reutilizada) --- */
+  --r-sm:.5rem; --r-md:.875rem; --r-lg:1.25rem; --r-xl:1.75rem; --r-full:9999px;
+
+  /* --- Sombras (tintadas en rojo/negro, una sola escala) --- */
+  --sh-sm:0 1px 2px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.35);
+  --sh-md:0 4px 14px rgba(0,0,0,.5),0 12px 34px rgba(0,0,0,.4);
+  --sh-lg:0 8px 24px rgba(0,0,0,.55),0 28px 70px rgba(0,0,0,.5);
+  --sh-cta:0 4px 16px rgba(225,29,46,.32),0 14px 38px rgba(225,29,46,.22);
+  --sh-cta-hi:0 6px 20px rgba(225,29,46,.42),0 20px 48px rgba(225,29,46,.3);
+
+  /* --- Motion --- */
+  --ease:cubic-bezier(.16,1,.3,1);
+  --t-fast:160ms; --t:280ms; --t-slow:620ms;
+  --reveal-dist:26px; --stagger:90ms;
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 16px)}
+body{
+  font-family:var(--font-body);
+  font-size:1.0625rem;
+  font-weight:400;
+  line-height:1.7;
+  color:var(--ink-body);
+  background:var(--bg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;height:auto;display:block}
+video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul{list-style:none}
+
+h1,h2,h3{
+  font-family:var(--font-display);
+  color:var(--white);
+  line-height:1.06;
+  letter-spacing:-.035em;
+  font-weight:900;
+  text-wrap:balance;
+}
+h1{font-size:clamp(2.15rem,5.6vw,4.1rem)}
+h2{font-size:clamp(1.9rem,4.2vw,3.15rem)}
+h3{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.25;font-weight:800;letter-spacing:-.02em}
+
+:focus-visible{outline:3px solid var(--red-text);outline-offset:3px;border-radius:var(--r-sm)}
+
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.narrow{max-width:var(--maxw-narrow);margin-inline:auto}
+.section{position:relative;padding-block:var(--section-y);overflow:hidden}
+.section--alt{background:var(--bg-2)}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--red);color:var(--white);padding:.75rem 1.25rem;
+  border-radius:0 0 var(--r-md) 0;font-weight:700;
+}
+.skip:focus{left:0}
+
+.section__head{max-width:760px;margin-bottom:var(--sp-9)}
+.section__head p{margin-top:var(--sp-4);color:var(--ink-meta);font-size:1.05rem}
+.section--center .section__head{margin-inline:auto;text-align:center}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  min-height:52px;padding:.9rem 1.6rem;
+  border-radius:var(--r-full);
+  font-weight:700;font-size:1rem;letter-spacing:-.01em;
+  cursor:pointer;text-align:center;white-space:nowrap;
+  transition:transform var(--t) var(--ease),background var(--t) var(--ease),
+             box-shadow var(--t) var(--ease),border-color var(--t) var(--ease);
+}
+.btn--primary{
+  background:linear-gradient(180deg,var(--red-hi),var(--red));
+  color:var(--white);box-shadow:var(--sh-cta);
+}
+.btn--primary:hover{background:linear-gradient(180deg,var(--red),var(--red-deep));box-shadow:var(--sh-cta-hi);transform:translateY(-2px)}
+.btn--ghost{border:1px solid var(--border-hi);color:var(--white);background:var(--panel)}
+.btn--ghost:hover{border-color:var(--red);background:var(--red-faint);transform:translateY(-2px)}
+.btn--sm{min-height:44px;padding:.6rem 1.15rem;font-size:.92rem}
+.btn__icon{width:18px;height:18px;flex:none}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header{
+  position:sticky;top:0;z-index:100;
+  height:var(--header-h);display:flex;align-items:center;
+  border-bottom:1px solid transparent;
+  transition:background var(--t) var(--ease),border-color var(--t) var(--ease),backdrop-filter var(--t);
+}
+.header.is-stuck{
+  background:rgba(8,8,10,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom-color:var(--border);
+}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);width:100%}
+
+/* --- Wordmark (no había logo: se creó uno) --- */
+.brand{display:inline-flex;align-items:center;gap:.6rem;min-height:44px}
+.brand__mark{width:32px;height:32px;flex:none;border-radius:9px;box-shadow:0 2px 10px rgba(225,29,46,.35)}
+.brand__name{
+  font-family:var(--font-display);font-weight:900;font-size:1.22rem;
+  letter-spacing:-.045em;color:var(--white);
+}
+.brand__name span{color:var(--red-text)}
+
+/* ============================================================
+   1. HERO (VSL)
+   ============================================================ */
+.hero{position:relative;padding-top:clamp(1.75rem,4vw,2.75rem);padding-bottom:clamp(3rem,7vw,5rem);overflow:hidden}
+.hero::before{ /* halo rojo detrás del reproductor */
+  content:"";position:absolute;left:50%;top:18%;translate:-50% 0;
+  width:min(1100px,120vw);aspect-ratio:1.6;
+  background:radial-gradient(ellipse at center,rgba(225,29,46,.16),transparent 62%);
+  pointer-events:none;
+}
+.hero__inner{position:relative;z-index:1;text-align:center}
+/* El titular debe entrar en EXACTAMENTE 2 renglones, en escritorio y en móvil.
+   El salto va forzado con <br> (dejarlo al balanceo automático era inestable:
+   cambiaba de 2 a 3 renglones entre 375 y 390px). El clamp garantiza que el
+   renglón más largo entre incluso a 320px. */
+.hero h1{
+  margin-inline:auto;max-width:none;
+  font-size:clamp(1.25rem,5.3vw,4rem);
+  text-wrap:initial;
+}
+.hero h1 em{font-style:normal;color:var(--red-text)}
+.hero__sub{
+  margin:var(--sp-4) auto 0;max-width:40ch;
+  font-size:clamp(1rem,1.7vw,1.2rem);color:var(--ink-meta);
+}
+
+/* --- Reproductor simulado del VSL --- */
+.vsl{
+  position:relative;margin:clamp(1.5rem,3.2vw,2.25rem) auto 0;
+  max-width:731px;border-radius:var(--r-xl);   /* 15% menos que los 860px iniciales */
+  border:1px solid var(--border-hi);
+  background:var(--bg-3);
+  box-shadow:var(--sh-lg),0 0 0 1px rgba(225,29,46,.12),0 24px 90px rgba(225,29,46,.14);
+  overflow:hidden;
+}
+.vsl__media{position:relative;aspect-ratio:16/9;background:var(--bg-3)}
+.vsl__media img{width:100%;height:100%;object-fit:cover}
+.vsl__play{ /* decorativo: todavía no hay video */
+  position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:clamp(64px,9vw,88px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;pointer-events:none;
+  background:rgba(225,29,46,.92);
+  box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 0 10px rgba(225,29,46,.14);
+}
+.vsl__play svg{width:38%;height:38%;fill:#fff;margin-left:8%}
+.vsl__bar{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;border-top:1px solid var(--border);background:rgba(255,255,255,.02)}
+.vsl__track{flex:1;height:4px;border-radius:var(--r-full);background:rgba(255,255,255,.12);overflow:hidden}
+.vsl__track i{display:block;width:22%;height:100%;background:var(--red);border-radius:inherit}
+.vsl__time{font-size:.78rem;color:var(--ink-meta);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* --- CTAs: SIEMPRE debajo del VSL --- */
+.hero__cta{
+  display:flex;flex-wrap:wrap;gap:var(--sp-4);justify-content:center;
+  margin-top:clamp(1.75rem,3.5vw,2.5rem);
+}
+.hero__note{margin-top:var(--sp-4);font-size:.88rem;color:var(--ink-meta)}
+
+/* ============================================================
+   MARQUEE DIVISOR (dos cintas cruzadas en "X")
+   ============================================================ */
+.marquee{
+  position:relative;overflow:hidden;background:var(--bg);
+  height:clamp(190px,26vw,260px);
+  display:grid;place-items:center;
+  perspective:900px;
+  /* solo línea superior: la cinta ya funciona como separador visual */
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.marquee::after{ /* brillo rojo sutil alrededor de las cintas */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 46% at 50% 50%,rgba(225,29,46,.18),transparent 70%);
+}
+.ribbon{
+  position:absolute;left:-8%;width:116%;
+  padding:.7rem 0;
+  overflow:hidden;
+  transform-style:preserve-3d;
+}
+.ribbon--main{
+  background:linear-gradient(180deg,var(--red-hi),var(--red));
+  transform:rotate(-3.6deg) rotateX(9deg);
+  box-shadow:0 10px 40px rgba(225,29,46,.34),0 1px 0 rgba(255,255,255,.18) inset;
+  z-index:2;
+}
+.ribbon--sub{
+  background:linear-gradient(180deg,var(--red-deep),#8E0F18);
+  transform:rotate(3.4deg) rotateX(-9deg);
+  filter:blur(3px);
+  box-shadow:0 10px 34px rgba(0,0,0,.5);
+  z-index:1;
+}
+.ribbon__track{
+  display:flex;width:max-content;
+  will-change:transform;
+  animation:ribbon-slide 42s linear infinite;
+}
+.ribbon--sub .ribbon__track{animation-duration:52s;animation-direction:reverse}
+.ribbon__group{display:flex;flex:none}
+.ribbon__group span{
+  font-family:var(--font-ribbon);
+  font-size:clamp(1.5rem,3.4vw,2.5rem);
+  line-height:1.18;
+  letter-spacing:.045em;
+  color:#fff;
+  padding-inline:.55em;
+  white-space:nowrap;
+  text-transform:uppercase;
+}
+/* de -50% a 0 = avance de exactamente un grupo → loop perfecto */
+@keyframes ribbon-slide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* ============================================================
+   2. CASOS DE ÉXITO
+   ============================================================ */
+.cases{
+  display:grid;gap:var(--sp-6);
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.case{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid var(--border);background:var(--panel);
+  box-shadow:var(--sh-md);
+  transition:transform var(--t) var(--ease),border-color var(--t) var(--ease),box-shadow var(--t) var(--ease);
+}
+.case:hover{transform:translateY(-4px);border-color:rgba(225,29,46,.42);box-shadow:var(--sh-lg)}
+.case__media{position:relative;aspect-ratio:9/16;background:var(--bg-3)}
+.case__media video{width:100%;height:100%;object-fit:cover}
+.case__top{
+  position:absolute;top:0;left:0;right:0;
+  display:flex;align-items:center;gap:.6rem;
+  padding:.85rem;
+  background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 62%,transparent);
+}
+.case__avatar{
+  width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;
+  border:2px solid rgba(255,255,255,.9);
+}
+.case__id{min-width:0;line-height:1.25}
+.case__handle{display:block;font-weight:700;font-size:.92rem;color:#fff;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.case__followers{display:block;font-size:.78rem;color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.case__link{
+  margin-left:auto;flex:none;
+  width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.28);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:background var(--t) var(--ease),border-color var(--t) var(--ease),transform var(--t) var(--ease);
+}
+.case__link:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.case__link svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============================================================
+   3. TESTIMONIOS
+   ============================================================ */
+.tstm{display:grid;gap:var(--sp-6);grid-template-columns:repeat(3,minmax(0,1fr))}
+.tstm__card{
+  border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid var(--border);background:var(--panel);
+  box-shadow:var(--sh-md);
+  transition:transform var(--t) var(--ease),border-color var(--t) var(--ease);
+}
+.tstm__card:hover{transform:translateY(-4px);border-color:rgba(225,29,46,.42)}
+.tstm__media{position:relative;aspect-ratio:9/16;background:var(--bg-3)}
+.tstm__media video{width:100%;height:100%;object-fit:cover}
+.tstm__play{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.45));
+  cursor:pointer;border:0;width:100%;
+  transition:opacity var(--t) var(--ease),background var(--t) var(--ease);
+}
+.tstm__play:hover{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.35))}
+.tstm__play i{
+  width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(225,29,46,.94);
+  box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 8px rgba(225,29,46,.16);
+  transition:transform var(--t) var(--ease);
+}
+.tstm__play:hover i{transform:scale(1.07)}
+.tstm__play svg{width:24px;height:24px;fill:#fff;margin-left:4px}
+.tstm__card.is-playing .tstm__play{opacity:0;pointer-events:none}
+.tstm__foot{padding:1rem 1.1rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.65rem}
+.tstm__avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--border-hi)}
+.tstm__name{font-weight:700;color:var(--white);font-size:.95rem;letter-spacing:-.01em}
+.tstm__role{font-size:.8rem;color:var(--ink-meta)}
+
+/* ============================================================
+   4. PROCESO
+   ============================================================ */
+.steps{display:grid;gap:var(--sp-6);grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:step}
+.step{
+  position:relative;padding:var(--sp-7) var(--sp-6) var(--sp-6);
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  background:linear-gradient(180deg,var(--panel-hi),var(--panel));
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:transform var(--t) var(--ease),border-color var(--t) var(--ease);
+}
+.step:hover{transform:translateY(-4px);border-color:rgba(225,29,46,.42)}
+.step__n{
+  display:grid;place-items:center;
+  width:52px;height:52px;border-radius:var(--r-md);
+  font-family:var(--font-display);font-weight:900;font-size:1.35rem;
+  color:var(--white);letter-spacing:-.04em;
+  background:linear-gradient(180deg,var(--red-hi),var(--red));
+  box-shadow:0 6px 20px rgba(225,29,46,.32);
+  margin-bottom:var(--sp-5);
+}
+.step h3{margin-bottom:var(--sp-3)}
+.step p{font-size:1rem}
+
+/* ============================================================
+   5. FAQ
+   ============================================================ */
+.faq{border-top:1px solid var(--border)}
+.faq__item{border-bottom:1px solid var(--border)}
+.faq__q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);
+  padding:1.35rem 0;text-align:left;
+  font-family:var(--font-display);font-weight:800;font-size:clamp(1.02rem,1.9vw,1.22rem);
+  letter-spacing:-.02em;color:var(--white);
+  min-height:56px;
+  transition:color var(--t) var(--ease);
+}
+.faq__q:hover{color:var(--red-text)}
+.faq__icon{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--border-hi);display:grid;place-items:center;
+  transition:background var(--t) var(--ease),border-color var(--t) var(--ease),transform var(--t) var(--ease);
+}
+.faq__icon::before,.faq__icon::after{
+  content:"";position:absolute;width:13px;height:2px;border-radius:2px;background:currentColor;
+  transition:transform var(--t) var(--ease),opacity var(--t) var(--ease);
+}
+.faq__icon::after{transform:rotate(90deg)}
+.faq__q[aria-expanded="true"] .faq__icon{background:var(--red);border-color:var(--red);color:#fff}
+.faq__q[aria-expanded="true"] .faq__icon::after{transform:rotate(0);opacity:0}
+.faq__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t-slow) var(--ease)}
+.faq__q[aria-expanded="true"] + .faq__panel{grid-template-rows:1fr}
+.faq__panel > div{overflow:hidden}
+.faq__panel p{padding-bottom:1.5rem;max-width:68ch;color:var(--ink-body)}
+
+/* ============================================================
+   6. CTA FINAL — CALENDARIO SIMULADO
+   ============================================================ */
+.agenda{position:relative;background:var(--bg-2);overflow:hidden}
+.agenda::before{
+  content:"";position:absolute;left:50%;top:-10%;translate:-50% 0;
+  width:min(900px,110vw);aspect-ratio:1.4;
+  background:radial-gradient(ellipse at center,rgba(225,29,46,.16),transparent 65%);
+  pointer-events:none;
+}
+.cal{
+  position:relative;z-index:1;
+  max-width:900px;margin:var(--sp-8) auto 0;
+  border:1px solid var(--border);border-radius:var(--r-xl);
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:var(--sh-lg);
+  overflow:hidden;
+}
+.cal__grid{display:grid;grid-template-columns:1.35fr 1fr}
+.cal__side{padding:clamp(1.25rem,3vw,1.9rem);border-right:1px solid var(--border)}
+.cal__slots{padding:clamp(1.25rem,3vw,1.9rem);display:flex;flex-direction:column}
+.cal__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-5)}
+.cal__month{font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--white);letter-spacing:-.02em}
+/* solo la inicial en mayúscula: "capitalize" daría "Agosto De 2026" */
+.cal__month::first-letter,.cal__date::first-letter{text-transform:uppercase}
+.cal__nav{display:flex;gap:.4rem}
+.cal__nav button{
+  width:44px;height:44px;border-radius:var(--r-sm);border:1px solid var(--border);
+  display:grid;place-items:center;color:var(--ink-meta);
+  transition:border-color var(--t) var(--ease),color var(--t) var(--ease);
+}
+.cal__nav button:hover:not(:disabled){border-color:var(--red);color:var(--white)}
+.cal__nav button:disabled{opacity:.35;cursor:not-allowed}
+.cal__nav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cal__dows,.cal__days{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.cal__dows{margin-bottom:.45rem}
+.cal__dows span{text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-meta)}
+.cal__day{
+  aspect-ratio:1;min-height:38px;border-radius:var(--r-sm);
+  display:grid;place-items:center;
+  font-size:.9rem;font-weight:600;color:var(--ink-body);
+  border:1px solid transparent;
+  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease);
+}
+.cal__day:hover:not(:disabled){background:var(--panel-hi);border-color:var(--border-hi);color:var(--white)}
+.cal__day:disabled{color:rgba(255,255,255,.18);cursor:not-allowed}
+.cal__day[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 14px rgba(225,29,46,.4)}
+.cal__day.is-empty{pointer-events:none}
+.cal__slots h3{font-size:1rem;margin-bottom:var(--sp-2)}
+.cal__date{font-size:.85rem;color:var(--ink-meta);margin-bottom:var(--sp-5)}
+.cal__times{display:grid;gap:.5rem;margin-bottom:var(--sp-5)}
+.cal__time{
+  min-height:44px;border-radius:var(--r-sm);border:1px solid var(--border);
+  font-weight:600;font-size:.95rem;color:var(--ink-body);
+  font-variant-numeric:tabular-nums;
+  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease);
+}
+.cal__time:hover{border-color:var(--red);color:var(--white);background:var(--red-faint)}
+.cal__time[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.cal__confirm{margin-top:auto;width:100%}
+.cal__status{margin-top:var(--sp-4);font-size:.86rem;color:var(--ink-meta);text-align:center;min-height:1.2em}
+.cal__demo{
+  display:block;text-align:center;font-size:.78rem;color:var(--ink-meta);
+  padding:.7rem 1rem;border-top:1px solid var(--border);background:rgba(0,0,0,.25);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{border-top:1px solid var(--border);padding-block:var(--sp-8);background:var(--bg)}
+.footer__inner{display:flex;flex-wrap:wrap;gap:var(--sp-5);align-items:center;justify-content:space-between}
+.footer__legal{font-size:.85rem;color:var(--ink-meta)}
+
+/* ============================================================
+   DECORACIÓN ESTÁTICA (sin animación, baja opacidad, laterales)
+   ============================================================ */
+.deco{
+  position:absolute;pointer-events:none;user-select:none;
+  z-index:0;filter:saturate(1.05);
+}
+.deco--pisa{right:-3%;bottom:-6%;width:min(300px,26vw);opacity:.14}
+.deco--capas{left:-5%;top:8%;width:min(280px,24vw);opacity:.09}
+.deco--micro{left:-3%;bottom:-4%;width:min(210px,18vw);opacity:.1}
+.deco--monitor{right:-2%;top:12%;width:min(190px,16vw);opacity:.1}
+.deco--docs{right:-4%;top:6%;width:min(230px,20vw);opacity:.08}
+.deco--carpeta{left:-4%;bottom:2%;width:min(200px,17vw);opacity:.08}
+.section > .wrap{position:relative;z-index:1}
+
+/* ============================================================
+   REVEAL AL SCROLL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(var(--reveal-dist));
+  transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:var(--stagger)}
+.reveal[data-d="2"]{transition-delay:calc(var(--stagger) * 2)}
+.reveal[data-d="3"]{transition-delay:calc(var(--stagger) * 3)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:940px){
+  .cal__grid{grid-template-columns:1fr}
+  .cal__side{border-right:0;border-bottom:1px solid var(--border)}
+  .steps{grid-template-columns:1fr;gap:var(--sp-5)}
+}
+@media (max-width:860px){
+  /* Casos y testimonios: carrusel horizontal con swipe */
+  .cases,.tstm{
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(240px,74vw);
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:var(--sp-4);
+    margin-inline:calc(var(--pad) * -1);
+    padding-inline:var(--pad);
+    scrollbar-width:none;
+  }
+  .cases::-webkit-scrollbar,.tstm::-webkit-scrollbar{display:none}
+  .case,.tstm__card{scroll-snap-align:center}
+  .swipe-hint{display:block}
+}
+@media (max-width:640px){
+  :root{--pad:1.15rem}
+  .deco--capas,.deco--docs,.deco--monitor{display:none}
+  /* el castillo también en móvil, abajo a la derecha del hero.
+     A opacidad .1 era invisible: la imagen ya es casi negra sobre fondo negro. */
+  .deco--pisa{width:160px;right:-6%;bottom:0;opacity:.28}
+  .deco--micro{width:130px;opacity:.09}
+  .deco--carpeta{width:120px;opacity:.07}
+  .hero__cta .btn{width:100%}
+  /* el header no entra con el texto completo: se acorta a "Agendar Llamada"
+     (el aria-label conserva la frase entera para lectores de pantalla) */
+  .btn__long{display:none}
+  .footer__inner{justify-content:center;text-align:center}
+}
+
+/* En pantallas muy angostas (≤359px) ni "Agendar Llamada" entra junto al
+   wordmark: el botón del header se queda solo en "Agendar". A partir de 360px
+   sí entra, así que el umbral no se sube más. */
+@media (max-width:359px){
+  .btn__mid{display:none}
+}
+
+/* --- Marquee en móvil: sin líneas y más pegado a las secciones vecinas --- */
+@media (max-width:860px){
+  .marquee{border-top:0;border-bottom:0;height:clamp(130px,30vw,190px)}
+  .hero{padding-bottom:clamp(1.75rem,5vw,2.5rem)}
+  #casos{padding-top:clamp(2.25rem,6vw,3.5rem)}
+}
+.swipe-hint{display:none;margin-top:var(--sp-4);font-size:.82rem;color:var(--ink-meta);text-align:center}
+
+/* ============================================================
+   ACCESIBILIDAD: movimiento reducido
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .ribbon__track{animation:none;transform:translateX(-25%)}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ============================= HEADER ============================= -->
+<header class="header" id="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="#inicio" aria-label="danprodits — inicio">
+      <img class="brand__mark" src="assets/favicon.png" alt="" width="32" height="32" aria-hidden="true">
+      <span class="brand__name">danprod<span>i</span>ts</span>
+    </a>
+    <a class="btn btn--primary btn--sm" href="#agenda" aria-label="Agendar Llamada Estratégica"><span>Agendar<span class="btn__mid"> Llamada</span><span class="btn__long"> Estratégica</span></span></a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ======================= 1. HERO (VSL) ======================= -->
+  <section class="hero" id="inicio">
+    <img class="deco deco--pisa" src="assets/elementos/pisa.png" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap hero__inner">
+      <h1 class="reveal">Transforma tu Marca Personal<br>en un <em>Imán de Clientes</em></h1>
+      <p class="hero__sub reveal" data-d="1">Sin perder horas editando.</p>
+
+      <!-- Reproductor simulado: todavía no hay video de VSL, solo portada -->
+      <div class="vsl reveal" data-d="2">
+        <div class="vsl__media">
+          <img src="assets/vsl/portada-vsl.png"
+               alt="Portada del video: El sistema de contenido para posicionar tu marca."
+               width="1664" height="936" fetchpriority="high">
+          <div class="vsl__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="vsl__bar" aria-hidden="true">
+          <span class="vsl__time">00:00</span>
+          <span class="vsl__track"><i></i></span>
+          <span class="vsl__time">04:32</span>
+        </div>
+      </div>
+
+      <!-- Los CTA van SIEMPRE debajo del video -->
+      <div class="hero__cta reveal" data-d="3">
+        <a class="btn btn--primary" href="#agenda">Agendar Llamada Estratégica</a>
+        <a class="btn btn--ghost" href="#casos">Ver Casos de Éxito</a>
+      </div>
+      <p class="hero__note reveal" data-d="3">Sin compromiso · 30 minutos · Cupos limitados por mes</p>
+    </div>
+  </section>
+
+  <!-- =================== MARQUEE DIVISOR (X) =================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="ribbon ribbon--main">
+      <div class="ribbon__track">
+        <div class="ribbon__group">
+          <span>Marca Personal •</span><span>Marca Personal •</span><span>Marca Personal •</span>
+          <span>Marca Personal •</span><span>Marca Personal •</span><span>Marca Personal •</span>
+        </div>
+        <div class="ribbon__group">
+          <span>Marca Personal •</span><span>Marca Personal •</span><span>Marca Personal •</span>
+          <span>Marca Personal •</span><span>Marca Personal •</span><span>Marca Personal •</span>
+        </div>
+      </div>
+    </div>
+    <div class="ribbon ribbon--sub">
+      <div class="ribbon__track">
+        <div class="ribbon__group">
+          <span>Edición •</span><span>Edición •</span><span>Edición •</span><span>Edición •</span>
+          <span>Edición •</span><span>Edición •</span><span>Edición •</span><span>Edición •</span>
+        </div>
+        <div class="ribbon__group">
+          <span>Edición •</span><span>Edición •</span><span>Edición •</span><span>Edición •</span>
+          <span>Edición •</span><span>Edición •</span><span>Edición •</span><span>Edición •</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. CASOS DE ÉXITO ==================== -->
+  <section class="section" id="casos">
+    <img class="deco deco--capas" src="assets/elementos/capas.png" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <h2>Creadores que ya Escalaron su Autoridad</h2>
+        <p>Contenido real que produjimos con ellos. Toca la flecha para ver la cuenta completa en Instagram.</p>
+      </div>
+
+      <div class="cases">
+        <article class="case reveal">
+          <div class="case__media">
+            <video src="assets/casos/andresguevarai/reel.mp4" poster="assets/casos/andresguevarai/poster.jpg"
+                   muted loop playsinline preload="none" aria-label="Reel producido para @andresguevarai"></video>
+            <div class="case__top">
+              <img class="case__avatar" src="assets/casos/andresguevarai/perfil.jpg" alt="" aria-hidden="true" loading="lazy" width="40" height="40">
+              <span class="case__id">
+                <span class="case__handle">@andresguevarai</span>
+                <span class="case__followers">1.474 seguidores</span>
+              </span>
+              <a class="case__link" href="https://www.instagram.com/andresguevarai/" target="_blank" rel="noopener noreferrer"
+                 aria-label="Ver el perfil de @andresguevarai en Instagram (se abre en una pestaña nueva)">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-d="1">
+          <div class="case__media">
+            <video src="assets/casos/intezia/reel.mp4" poster="assets/casos/intezia/poster.jpg"
+                   muted loop playsinline preload="none" aria-label="Reel producido para @intezia_"></video>
+            <div class="case__top">
+              <img class="case__avatar" src="assets/casos/intezia/perfil.jpg" alt="" aria-hidden="true" loading="lazy" width="40" height="40">
+              <span class="case__id">
+                <span class="case__handle">@intezia_</span>
+                <span class="case__followers">15,6 mil seguidores</span>
+              </span>
+              <a class="case__link" href="https://www.instagram.com/intezia_/" target="_blank" rel="noopener noreferrer"
+                 aria-label="Ver el perfil de @intezia_ en Instagram (se abre en una pestaña nueva)">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-d="2">
+          <div class="case__media">
+            <video src="assets/casos/jeaniovino/reel.mp4" poster="assets/casos/jeaniovino/poster.jpg"
+                   muted loop playsinline preload="none" aria-label="Reel producido para @jeaniovino"></video>
+            <div class="case__top">
+              <img class="case__avatar" src="assets/casos/jeaniovino/perfil.jpg" alt="" aria-hidden="true" loading="lazy" width="40" height="40">
+              <span class="case__id">
+                <span class="case__handle">@jeaniovino</span>
+                <span class="case__followers">65 mil seguidores</span>
+              </span>
+              <a class="case__link" href="https://www.instagram.com/jeaniovino/" target="_blank" rel="noopener noreferrer"
+                 aria-label="Ver el perfil de @jeaniovino en Instagram (se abre en una pestaña nueva)">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="swipe-hint">Desliza para ver los tres casos →</p>
+    </div>
+  </section>
+
+  <!-- ===================== 3. TESTIMONIOS ===================== -->
+  <section class="section section--alt" id="testimonios">
+    <img class="deco deco--docs" src="assets/elementos/documentos.png" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <h2>Lo que Dicen Quienes ya Delegaron su Estrategia</h2>
+        <p>Ellos mismos lo cuentan: la calidad de la edición, el trato cercano y el salto que dio su marca cuando dejó de ser solo "cortar y pegar".</p>
+      </div>
+
+      <div class="tstm">
+        <article class="tstm__card reveal">
+          <div class="tstm__media">
+            <video src="assets/testimonios/andresguevarai.mp4" poster="assets/testimonios/andresguevarai-poster.jpg"
+                   playsinline preload="none" aria-label="Testimonio en video de @andresguevarai"></video>
+            <button class="tstm__play" type="button" aria-label="Reproducir el testimonio de @andresguevarai">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>
+            </button>
+          </div>
+          <div class="tstm__foot">
+            <img class="tstm__avatar" src="assets/casos/andresguevarai/perfil.jpg" alt="" aria-hidden="true" loading="lazy" width="34" height="34">
+            <span>
+              <span class="tstm__name">@andresguevarai</span>
+              <span class="tstm__role">Marca personal</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="tstm__card reveal" data-d="1">
+          <div class="tstm__media">
+            <video src="assets/testimonios/intezia.mp4" poster="assets/testimonios/intezia-poster.jpg"
+                   playsinline preload="none" aria-label="Testimonio en video de @intezia_"></video>
+            <button class="tstm__play" type="button" aria-label="Reproducir el testimonio de @intezia_">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>
+            </button>
+          </div>
+          <div class="tstm__foot">
+            <img class="tstm__avatar" src="assets/casos/intezia/perfil.jpg" alt="" aria-hidden="true" loading="lazy" width="34" height="34">
+            <span>
+              <span class="tstm__name">@intezia_</span>
+              <span class="tstm__role">Marca personal</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="tstm__card reveal" data-d="2">
+          <div class="tstm__media">
+            <video src="assets/testimonios/jeaniovino.mp4" poster="assets/testimonios/jeaniovino-poster.jpg"
+                   playsinline preload="none" aria-label="Testimonio en video de @jeaniovino"></video>
+            <button class="tstm__play" type="button" aria-label="Reproducir el testimonio de @jeaniovino">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>
+            </button>
+          </div>
+          <div class="tstm__foot">
+            <img class="tstm__avatar" src="assets/casos/jeaniovino/perfil.jpg" alt="" aria-hidden="true" loading="lazy" width="34" height="34">
+            <span>
+              <span class="tstm__name">@jeaniovino</span>
+              <span class="tstm__role">Marca personal</span>
+            </span>
+          </div>
+        </article>
+      </div>
+      <p class="swipe-hint">Desliza para ver los tres testimonios →</p>
+    </div>
+  </section>
+
+  <!-- ====================== 4. PROCESO ====================== -->
+  <section class="section" id="proceso">
+    <img class="deco deco--micro" src="assets/elementos/microfono.png" alt="" aria-hidden="true" loading="lazy">
+    <img class="deco deco--monitor" src="assets/elementos/monitor.png" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <h2>Tu Marca en Piloto Automático: Así Trabajamos</h2>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step__n" aria-hidden="true">01</div>
+          <h3>Llamada de Descubrimiento</h3>
+          <p>Nos reunimos para entender tu contexto, definir objetivos y evaluar si somos el ajuste perfecto para trabajar juntos.</p>
+        </article>
+        <article class="step reveal" data-d="1">
+          <div class="step__n" aria-hidden="true">02</div>
+          <h3>Estrategia de Contenido</h3>
+          <p>Diseñamos la ruta exacta y la estrategia de contenido que tu marca necesita para posicionarse sólidamente.</p>
+        </article>
+        <article class="step reveal" data-d="2">
+          <div class="step__n" aria-hidden="true">03</div>
+          <h3>Ejecución y Escala</h3>
+          <p>Tú grabas, nosotros hacemos la magia. Editamos con alta retención, aportamos ideas y aplicamos el sistema para que tu marca crezca.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 5. FAQ ======================== -->
+  <section class="section section--alt" id="faq">
+    <img class="deco deco--carpeta" src="assets/elementos/carpeta.png" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap narrow">
+      <div class="section__head reveal">
+        <h2>Preguntas Frecuentes</h2>
+      </div>
+
+      <div class="faq reveal">
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-b-1">
+            <span>¿Tengo que saber de guiones y marketing?</span>
+            <span class="faq__icon" aria-hidden="true" style="position:relative"></span>
+          </button>
+          <div class="faq__panel" id="faq-1" role="region" aria-labelledby="faq-b-1">
+            <div><p>No. Nosotros te damos las ideas y la estructura; tú solo aportas tu experiencia frente a la cámara.</p></div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-b-2">
+            <span>¿Esto es solo edición de video?</span>
+            <span class="faq__icon" aria-hidden="true" style="position:relative"></span>
+          </button>
+          <div class="faq__panel" id="faq-2" role="region" aria-labelledby="faq-b-2">
+            <div><p>No, no solo cortamos y pegamos. Hacemos edición de alta retención respaldada por una estrategia para convertir vistas en clientes.</p></div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-b-3">
+            <span>¿Qué pasa si no me gustan los videos?</span>
+            <span class="faq__icon" aria-hidden="true" style="position:relative"></span>
+          </button>
+          <div class="faq__panel" id="faq-3" role="region" aria-labelledby="faq-b-3">
+            <div><p>Trabajamos de la mano contigo para asegurarnos de que el estilo comunique la esencia exacta de tu marca.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= 6. CTA FINAL — CALENDARIO SIMULADO ============= -->
+  <section class="section section--center agenda" id="agenda">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <h2>¿Listo para dominar tu nicho?</h2>
+        <p>Elige el día y la hora para nuestra sesión.</p>
+      </div>
+
+      <div class="cal reveal" data-d="1">
+        <div class="cal__grid">
+          <div class="cal__side">
+            <div class="cal__head">
+              <span class="cal__month" id="cal-month">—</span>
+              <span class="cal__nav">
+                <button type="button" id="cal-prev" aria-label="Mes anterior">
+                  <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+                </button>
+                <button type="button" id="cal-next" aria-label="Mes siguiente">
+                  <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+                </button>
+              </span>
+            </div>
+            <div class="cal__dows" aria-hidden="true">
+              <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+            </div>
+            <div class="cal__days" id="cal-days" role="group" aria-label="Elegir día"></div>
+          </div>
+
+          <div class="cal__slots">
+            <h3>Elige un horario</h3>
+            <p class="cal__date" id="cal-date">—</p>
+            <div class="cal__times" id="cal-times" role="group" aria-label="Elegir horario"></div>
+            <button class="btn btn--primary cal__confirm" type="button" id="cal-confirm">Confirmar Llamada Estratégica</button>
+            <p class="cal__status" id="cal-status" role="status"></p>
+          </div>
+        </div>
+        <p class="cal__demo">Vista previa del calendario — la agenda real todavía no está conectada.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="brand" href="#inicio" aria-label="danprodits — inicio">
+      <img class="brand__mark" src="assets/favicon.png" alt="" width="32" height="32" aria-hidden="true">
+      <span class="brand__name">danprod<span>i</span>ts</span>
+    </a>
+    <p class="footer__legal">© <span id="year">2026</span> danprodits · Estrategia y edición de contenido</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Header: estado al hacer scroll ---------- */
+  var header = document.getElementById('header');
+  function onScroll(){
+    header.classList.toggle('is-stuck', window.scrollY > 8);
+    revealFallback();
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- Reveal al scroll (doble observer + respaldos) ----------
+     Si el IntersectionObserver no llega a dispararse (pestaña sin componer,
+     entrada por ancla, fuentes tardías), nada puede quedar invisible. */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function show(el){ el.classList.add('is-in'); }
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach(show);
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
+    }, {threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+
+    // Observer de respaldo a nivel de sección
+    var ioSection = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          e.target.querySelectorAll('.reveal').forEach(show);
+          ioSection.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.5});
+    document.querySelectorAll('section').forEach(function(s){ ioSection.observe(s); });
+  }
+
+  function revealFallback(){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    revealEls.forEach(function(el){
+      if (el.classList.contains('is-in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 0) show(el);
+    });
+  }
+  revealFallback();
+  window.addEventListener('load', revealFallback);
+  window.addEventListener('resize', revealFallback, {passive:true});
+  document.addEventListener('visibilitychange', revealFallback);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealFallback);
+
+  /* ---------- Casos: reproducir el Reel solo cuando está a la vista ---------- */
+  var caseVideos = document.querySelectorAll('.case__media video');
+  if ('IntersectionObserver' in window) {
+    var ioVid = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var v = e.target;
+        if (e.isIntersecting){
+          if (v.preload === 'none') v.preload = 'auto';
+          var p = v.play();
+          if (p && p.catch) p.catch(function(){});
+        } else {
+          v.pause();
+        }
+      });
+    }, {threshold:0.35});
+    caseVideos.forEach(function(v){ ioVid.observe(v); });
+  } else {
+    caseVideos.forEach(function(v){ v.setAttribute('autoplay',''); v.play().catch(function(){}); });
+  }
+
+  /* ---------- Testimonios: play centrado, uno solo a la vez ---------- */
+  var tCards = document.querySelectorAll('.tstm__card');
+  var tVideos = [];
+  tCards.forEach(function(card){
+    var video = card.querySelector('video');
+    var btn = card.querySelector('.tstm__play');
+    if (!video || !btn) return;
+    tVideos.push(video);
+
+    btn.addEventListener('click', function(){
+      tVideos.forEach(function(other){
+        if (other !== video){ other.pause(); }
+      });
+      video.controls = true;
+      video.play().catch(function(){});
+    });
+    video.addEventListener('play', function(){ card.classList.add('is-playing'); });
+    video.addEventListener('pause', function(){ card.classList.remove('is-playing'); });
+    video.addEventListener('ended', function(){
+      card.classList.remove('is-playing');
+      video.controls = false;
+      video.currentTime = 0;
+    });
+  });
+
+  /* ---------- FAQ (acordeón accesible) ---------- */
+  document.querySelectorAll('.faq__q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+
+  /* ---------- Calendario simulado ---------- */
+  var monthEl = document.getElementById('cal-month');
+  var daysEl  = document.getElementById('cal-days');
+  var timesEl = document.getElementById('cal-times');
+  var dateEl  = document.getElementById('cal-date');
+  var statusEl= document.getElementById('cal-status');
+  var prevBtn = document.getElementById('cal-prev');
+  var nextBtn = document.getElementById('cal-next');
+
+  var SLOTS = ['09:00','10:30','12:00','15:00','16:30','18:00'];
+  var today = new Date(); today.setHours(0,0,0,0);
+  var view = new Date(today.getFullYear(), today.getMonth(), 1);
+  var selectedDay = null, selectedSlot = null;
+
+  var fmtMonth = new Intl.DateTimeFormat('es-ES', {month:'long', year:'numeric'});
+  var fmtLong  = new Intl.DateTimeFormat('es-ES', {weekday:'long', day:'numeric', month:'long'});
+
+  function isSelectable(d){
+    var dow = d.getDay();               // 0 domingo, 6 sábado
+    return d >= today && dow !== 0 && dow !== 6;
+  }
+
+  function renderTimes(){
+    timesEl.innerHTML = '';
+    SLOTS.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cal__time';
+      b.textContent = t;
+      b.setAttribute('aria-pressed', String(selectedSlot === t));
+      b.addEventListener('click', function(){
+        selectedSlot = t;
+        statusEl.textContent = '';
+        renderTimes();
+      });
+      timesEl.appendChild(b);
+    });
+  }
+
+  function renderDays(){
+    monthEl.textContent = fmtMonth.format(view);
+    daysEl.innerHTML = '';
+
+    var y = view.getFullYear(), m = view.getMonth();
+    var offset = (new Date(y, m, 1).getDay() + 6) % 7;   // semana empieza en lunes
+    var total  = new Date(y, m + 1, 0).getDate();
+
+    for (var i = 0; i < offset; i++){
+      var pad = document.createElement('span');
+      pad.className = 'cal__day is-empty';
+      pad.setAttribute('aria-hidden','true');
+      daysEl.appendChild(pad);
+    }
+
+    for (var d = 1; d <= total; d++){
+      (function(dayNum){
+        var date = new Date(y, m, dayNum);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cal__day';
+        b.textContent = String(dayNum);
+        var ok = isSelectable(date);
+        b.disabled = !ok;
+        b.setAttribute('aria-label', fmtLong.format(date));
+        var isSel = selectedDay && selectedDay.getTime() === date.getTime();
+        b.setAttribute('aria-pressed', String(!!isSel));
+        if (ok){
+          b.addEventListener('click', function(){
+            selectedDay = date;
+            statusEl.textContent = '';
+            renderDays();
+            dateEl.textContent = fmtLong.format(date);
+          });
+        }
+        daysEl.appendChild(b);
+      })(d);
+    }
+
+    // El mes anterior al actual no se puede visitar
+    prevBtn.disabled = (y === today.getFullYear() && m === today.getMonth());
+  }
+
+  function selectFirstAvailable(){
+    var probe = new Date(today);
+    for (var i = 0; i < 30; i++){
+      if (isSelectable(probe)) break;
+      probe.setDate(probe.getDate() + 1);
+    }
+    selectedDay = new Date(probe.getFullYear(), probe.getMonth(), probe.getDate());
+    view = new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
+    dateEl.textContent = fmtLong.format(selectedDay);
+  }
+
+  if (daysEl){
+    prevBtn.addEventListener('click', function(){
+      view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+      renderDays();
+    });
+    nextBtn.addEventListener('click', function(){
+      view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+      renderDays();
+    });
+    document.getElementById('cal-confirm').addEventListener('click', function(){
+      if (!selectedDay || !selectedSlot){
+        statusEl.textContent = 'Elige un día y un horario para continuar.';
+        return;
+      }
+      statusEl.textContent = 'Demo: ' + fmtLong.format(selectedDay) + ' a las ' + selectedSlot +
+                             '. La agenda real todavía no está conectada.';
+    });
+
+    selectFirstAvailable();
+    renderDays();
+    renderTimes();
+  }
+
+  /* ---------- Año del footer ---------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  onScroll();
+})();
+</script>
+</body>
+</html>
